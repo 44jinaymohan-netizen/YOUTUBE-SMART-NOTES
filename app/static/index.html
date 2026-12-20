@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Turn YouTube videos into clear summaries, key points, and study notes." />
+  <title>YouTube Smart Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar shell">
+    <a class="brand" href="/" aria-label="YouTube Smart Notes home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>YouTube <strong>Smart Notes</strong></span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-dot"></span>
+      <span class="status-label" id="mode-label">Ready to take notes</span>
+      <a class="github-link" href="https://github.com/new" target="_blank" rel="noreferrer" title="Create a GitHub repository">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="sparkle">✦</span> YOUR VIDEO LEARNING SPACE</div>
+      <h1>Watch less.<br /><span>Understand more.</span></h1>
+      <p class="hero-copy">Drop in a YouTube link. Get the ideas, insights, and important moments — all in one tidy set of notes.</p>
+
+      <form class="input-card" id="notes-form">
+        <label class="input-label" for="video-url">YOUTUBE VIDEO LINK</label>
+        <div class="url-row">
+          <span class="url-icon" aria-hidden="true">▶</span>
+          <input id="video-url" name="url" type="url" placeholder="Paste a YouTube link here…" autocomplete="url" required />
+          <button class="generate-btn" id="generate-btn" type="submit">
+            <span id="button-text">Generate notes</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <div class="input-footer">
+          <span class="input-hint"><span class="hint-dot"></span> Works with videos, Shorts, and live replays that have captions</span>
+          <div class="controls">
+            <label for="language">Language</label>
+            <select id="language" name="language">
+              <option value="en">English</option>
+              <option value="hi">Hindi</option>
+              <option value="ml">Malayalam</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="kn">Kannada</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+            </select>
+            <span class="control-divider"></span>
+            <label for="style">Notes</label>
+            <select id="style" name="style">
+              <option value="detailed">Detailed</option>
+              <option value="quick">Quick recap</option>
+              <option value="study">Study mode</option>
+            </select>
+          </div>
+        </div>
+      </form>
+      <p class="error-message" id="error-message" role="alert" hidden></p>
+    </section>
+
+    <section class="features" aria-label="What you get">
+      <div class="feature-item"><span class="feature-icon icon-purple">✧</span><div><strong>Smart summaries</strong><small>The big picture, minus the fluff</small></div></div>
+      <div class="feature-item"><span class="feature-icon icon-blue">⌁</span><div><strong>Key takeaways</strong><small>Ideas worth remembering</small></div></div>
+      <div class="feature-item"><span class="feature-icon icon-green">◷</span><div><strong>Video chapters</strong><small>Jump to the right moment</small></div></div>
+      <div class="feature-item"><span class="feature-icon icon-orange">✎</span><div><strong>Study-ready</strong><small>Notes you can keep and share</small></div></div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="workspace-heading">
+        <div><div class="section-kicker">YOUR GENERATED NOTES</div><h2>Video breakdown</h2></div>
+        <div class="action-group">
+          <button class="subtle-btn" id="copy-btn" type="button">Copy notes</button>
+          <button class="download-btn" id="download-btn" type="button"><span>↓</span> Download .md</button>
+        </div>
+      </div>
+
+      <article class="video-card" id="video-card">
+        <img class="video-thumb" id="video-thumb" alt="YouTube video thumbnail" />
+        <div class="video-info"><div class="video-source">YOUTUBE VIDEO</div><h3 id="video-title"></h3><p id="video-author"></p><div class="video-meta" id="video-meta"></div></div>
+        <a class="open-video" id="open-video" href="#" target="_blank" rel="noreferrer">Watch video ↗</a>
+      </article>
+
+      <div class="mode-notice" id="mode-notice"></div>
+
+      <div class="content-grid">
+        <div class="main-column">
+          <article class="note-card summary-card">
+            <div class="card-heading"><span class="card-icon purple-fill">✦</span><div><div class="card-overline">THE BIG PICTURE</div><h3>Summary</h3></div></div>
+            <p class="summary-text" id="summary-text"></p>
+          </article>
+          <article class="note-card">
+            <div class="card-heading"><span class="card-icon blue-fill">⌁</span><div><div class="card-overline">DON'T MISS THESE</div><h3>Key points</h3></div></div>
+            <ol class="point-list" id="key-points"></ol>
+          </article>
+          <article class="note-card">
+            <div class="card-heading"><span class="card-icon green-fill">✓</span><div><div class="card-overline">WHAT TO REMEMBER</div><h3>Key takeaways</h3></div></div>
+            <ul class="takeaway-list" id="takeaways"></ul>
+          </article>
+          <article class="note-card" id="study-card" hidden>
+            <div class="card-heading"><span class="card-icon orange-fill">?</span><div><div class="card-overline">TEST YOUR UNDERSTANDING</div><h3>Study questions</h3></div></div>
+            <ol class="point-list" id="study-questions"></ol>
+          </article>
+          <article class="note-card" id="actions-card" hidden>
+            <div class="card-heading"><span class="card-icon orange-fill">↗</span><div><div class="card-overline">PUT IT INTO PRACTICE</div><h3>Action items</h3></div></div>
+            <ul class="takeaway-list" id="action-items"></ul>
+          </article>
+        </div>
+
+        <aside class="side-column">
+          <article class="note-card chapters-card">
+            <div class="card-heading"><span class="card-icon green-fill">◷</span><div><div class="card-overline">NAVIGATE THE VIDEO</div><h3>Chapters</h3></div></div>
+            <div class="chapter-list" id="chapters"></div>
+          </article>
+          <article class="note-card keywords-card">
+            <div class="card-heading"><span class="card-icon purple-fill">#</span><div><div class="card-overline">CORE TOPICS</div><h3>Keywords</h3></div></div>
+            <div class="keyword-list" id="keywords"></div>
+          </article>
+          <article class="note-card transcript-card">
+            <div class="transcript-head"><div><div class="card-overline">THE SOURCE</div><h3>Transcript</h3></div><button class="text-btn" id="transcript-toggle" type="button" aria-expanded="false">Show</button></div>
+            <div class="transcript-body" id="transcript-body" hidden></div>
+          </article>
+        </aside>
+      </div>
+      <p class="disclaimer">Notes are AI-generated or locally extracted from available captions. Check the original video for context and exact wording.</p>
+    </section>
+
+    <section class="empty-state" id="empty-state">
+      <div class="empty-art"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-paper"><span></span><span></span><span></span><b>✦</b></div><div class="art-star star-a">✦</div><div class="art-star star-b">✧</div></div>
+      <h2>Your next <span>aha moment</span> starts here.</h2>
+      <p>Paste a video link above to turn a long watch into a clear learning moment.</p>
+    </section>
+
+    <footer class="footer"><span>YOUTUBE SMART NOTES</span><span>Made for curious minds <b>✦</b></span></footer>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
